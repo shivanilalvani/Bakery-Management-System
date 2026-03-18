@@ -16,7 +16,7 @@ const AdminProducts = () => {
 
   const fetchProducts = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/products", {
+      const res = await axios.get("https://bakery-management-system-mq4i.onrender.com/api/products", {
         headers: { "x-auth-token": getToken() },
       });
       setProducts(res.data);
@@ -42,12 +42,12 @@ const AdminProducts = () => {
     try {
       if (editing) {
         await axios.put(
-          `http://localhost:5000/api/products/${editing._id}`,
+          `https://bakery-management-system-mq4i.onrender.com/api/products/${editing._id}`,
           form,
           { headers: { "x-auth-token": getToken() } }
         );
       } else {
-        await axios.post("http://localhost:5000/api/products", form, {
+        await axios.post("https://bakery-management-system-mq4i.onrender.com/api/products", form, {
           headers: { "x-auth-token": getToken() },
         });
       }
@@ -72,7 +72,7 @@ const AdminProducts = () => {
   const onDelete = async (id) => {
     if (!window.confirm("Delete product?")) return;
     try {
-      await axios.delete(`http://localhost:5000/api/products/${id}`, {
+      await axios.delete(`https://bakery-management-system-mq4i.onrender.com/api/products/${id}`, {
         headers: { "x-auth-token": getToken() },
       });
       fetchProducts();

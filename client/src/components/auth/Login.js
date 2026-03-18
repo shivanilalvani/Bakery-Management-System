@@ -14,7 +14,7 @@ export default function Login() {
   const onSubmit = async e => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/login', form);
+      const res = await axios.post('https://bakery-management-system-mq4i.onrender.com/api/auth/login', form);
       login(res.data.token);
       if (res.data.role === 'admin') navigate('/admin/dashboard');
       else navigate('/customer/dashboard');

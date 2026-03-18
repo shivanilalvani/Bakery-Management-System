@@ -8,7 +8,7 @@ const AdminOrders = () => {
 
   const fetchOrders = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/orders", {
+      const res = await axios.get("https://bakery-management-system-mq4i.onrender.com/api/orders", {
         headers: { "x-auth-token": getToken() },
       });
       setOrders(res.data);
@@ -24,7 +24,7 @@ const AdminOrders = () => {
   const updateStatus = async (id, status) => {
     try {
       await axios.put(
-        `http://localhost:5000/api/orders/${id}`,
+        `https://bakery-management-system-mq4i.onrender.com/api/orders/${id}`,
         { status },
         { headers: { "x-auth-token": getToken() } }
       );

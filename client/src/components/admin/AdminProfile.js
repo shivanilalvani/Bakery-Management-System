@@ -10,7 +10,7 @@ const AdminProfile = () => {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/auth/me", {
+        const res = await axios.get("https://bakery-management-system-mq4i.onrender.com/api/auth/me", {
           headers: { "x-auth-token": getToken() },
         });
         setProfile({ name: res.data.name, email: res.data.email });
@@ -26,7 +26,7 @@ const AdminProfile = () => {
   const updateProfile = async (e) => {
     e.preventDefault();
     try {
-      await axios.put("http://localhost:5000/api/auth/me", profile, {
+      await axios.put("https://bakery-management-system-mq4i.onrender.com/api/auth/me", profile, {
         headers: { "x-auth-token": getToken() },
       });
       setMessage("Profile updated");

@@ -8,7 +8,7 @@ const AdminUsers = () => {
 
   const fetchUsers = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/admin/users", {
+      const res = await axios.get("https://bakery-management-system-mq4i.onrender.com/api/admin/users", {
         headers: { "x-auth-token": getToken() },
       });
       setUsers(res.data);

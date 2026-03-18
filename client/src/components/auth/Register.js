@@ -12,7 +12,7 @@ export default function Register() {
   const onSubmit = async e => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/auth/register', form);
+      await axios.post('https://bakery-management-system-mq4i.onrender.com/api/auth/register', form);
       navigate('/login');
     } catch (err) {
       setError(err.response?.data?.msg || 'Registration failed');

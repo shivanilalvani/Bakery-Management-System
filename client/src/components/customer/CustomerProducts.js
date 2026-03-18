@@ -8,7 +8,7 @@ const CustomerProducts = () => {
 
   const fetchProducts = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/products", {
+      const res = await axios.get("https://bakery-management-system-mq4i.onrender.com/api/products", {
         headers: { "x-auth-token": getToken() },
       });
       setProducts(res.data);

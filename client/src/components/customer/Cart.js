@@ -44,7 +44,7 @@ const Cart = () => {
 
     try {
       await axios.post(
-        "http://localhost:5000/api/orders",
+        "https://bakery-management-system-mq4i.onrender.com/api/orders",
         { items: itemsForOrder, totalPrice },
         { headers: { "x-auth-token": getToken() } }
       );
